@@ -1,0 +1,13 @@
+# 运行时数据（每次使用产生的考试数据文件）
+data/*.json
+!data/test_input.json
+!data/test_output.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统文件
+.DS_Store
+Thumbs.db

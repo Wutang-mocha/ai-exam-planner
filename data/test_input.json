@@ -1,0 +1,68 @@
+{
+  "test_cases": [
+    {
+      "category": "院校推荐",
+      "tests": [
+        {
+          "name": "华中地区B档院校推荐",
+          "command": "school_recommender recommend",
+          "args": {"target_tier": "B", "region": "华中", "estimated_score": 330},
+          "description": "预估330分，华中地区，应推荐中南/华科/武大等"
+        },
+        {
+          "name": "华东地区无筛选",
+          "command": "school_recommender recommend",
+          "args": {"target_tier": "A", "estimated_score": 360},
+          "description": "预估360分，不限地区，应推荐强势985"
+        },
+        {
+          "name": "仅408统考院校",
+          "command": "school_recommender recommend",
+          "args": {"target_tier": "B", "exam_type": "408", "estimated_score": 340},
+          "description": "只看408统考的学校"
+        },
+        {
+          "name": "用户水平评估",
+          "command": "school_recommender assess",
+          "args": {"estimated_score": 310},
+          "description": "310分应评估为C档，建议以C/D为主"
+        }
+      ]
+    },
+    {
+      "category": "复习规划",
+      "tests": [
+        {
+          "name": "考研计算机初始化",
+          "command": "study_planner init",
+          "args": ["考研计算机", "数据结构,计算机组成原理,操作系统,计算机网络,数学一,英语一,政治", 170, 4.0],
+          "description": "初始化7个科目的考研计划"
+        },
+        {
+          "name": "设置考研权重",
+          "command": "study_planner weights",
+          "args": ["考研计算机", {"数据结构": 1.5, "计算机组成原理": 1.5, "操作系统": 1.2, "计算机网络": 1.0, "数学一": 2.0, "英语一": 1.0, "政治": 0.3}],
+          "description": "按分值占比设置权重"
+        },
+        {
+          "name": "生成考研计划",
+          "command": "study_planner plan",
+          "args": ["考研计算机"],
+          "description": "数学一应分配最多时间"
+        },
+        {
+          "name": "数据结构测验",
+          "command": "study_planner quiz",
+          "args": ["考研计算机", "数据结构", 7, 10],
+          "description": "数据结构7/10分"
+        },
+        {
+          "name": "数学测验低分",
+          "command": "study_planner quiz",
+          "args": ["考研计算机", "数学一", 4, 10],
+          "description": "数学4/10分，应增加时间分配"
+        }
+      ]
+    }
+  ]
+}
